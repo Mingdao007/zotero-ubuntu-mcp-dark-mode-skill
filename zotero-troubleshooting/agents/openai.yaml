@@ -1,4 +1,0 @@
-interface:
-  display_name: "Zotero Troubleshooting"
-  short_description: "Fix Zotero MCP scope, profile state, and Linux dark-mode performance."
-  default_prompt: "Use $zotero-troubleshooting to diagnose Zotero MCP visibility, project-vs-user MCP scope, profile overrides, plugin state, and content dark mode reader performance on Ubuntu/X11/NVIDIA."

@@ -1,4 +1,4 @@
-# Zotero Troubleshooting Skill
+# Zotero Ubuntu MCP + Dark Mode Skill
 
 Environment focus:
 
@@ -17,7 +17,7 @@ Problems:
 
 Skill:
 
-- [`zotero-troubleshooting`](./zotero-troubleshooting)
+- [`zotero-ubuntu-mcp-dark-mode`](./zotero-ubuntu-mcp-dark-mode)
 
 Related but separate:
 

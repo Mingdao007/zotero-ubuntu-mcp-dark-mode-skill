@@ -1,4 +1,4 @@
-# Zotero Troubleshooting Environment
+# Zotero Ubuntu MCP + Dark Mode Environment
 
 ## Local Paths
 

@@ -1,9 +1,9 @@
 ---
-name: zotero-troubleshooting
-description: Diagnose and maintain Zotero on this Ubuntu machine. Use when Claude cannot see the Zotero MCP, when the Zotero MCP only works in some directories, when Zotero content dark mode or reader scrolling is slow on Linux/X11/NVIDIA, or when profile-level overrides, plugin state, or stable Zotero restart paths need verification.
+name: zotero-ubuntu-mcp-dark-mode
+description: Diagnose and maintain Zotero on this Ubuntu machine when Claude cannot see the Zotero MCP, when the Zotero MCP only works in some directories, or when content dark mode and reader scrolling are slow on X11/NVIDIA. Use it for user-scope MCP fixes, profile-level overrides, plugin state checks, and stable X11 restart paths.
 ---
 
-# Zotero Troubleshooting
+# Zotero Ubuntu MCP + Dark Mode
 
 Machine scope: Ubuntu + X11 + NVIDIA + Zotero 7 on andy's workstation.
 
@@ -99,7 +99,7 @@ Use `scripts/restart_zotero_x11.sh` as the default path on this machine.
 
 - Keep the distinction explicit:
   local paper content = local-first reading skill
-  Zotero/MCP/profile maintenance = `zotero-troubleshooting`
+  Zotero/MCP/profile maintenance = `zotero-ubuntu-mcp-dark-mode`
 - Prefer user-scope MCP for Zotero when the goal is availability across working
   directories.
 - Prefer `user.js` and `chrome/userContent.css` over editing `prefs.js`

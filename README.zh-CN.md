@@ -1,4 +1,4 @@
-# Zotero Troubleshooting Skill
+# Zotero Ubuntu MCP + Dark Mode Skill
 
 环境范围：
 
@@ -17,7 +17,7 @@
 
 Skill：
 
-- [`zotero-troubleshooting`](./zotero-troubleshooting)
+- [`zotero-ubuntu-mcp-dark-mode`](./zotero-ubuntu-mcp-dark-mode)
 
 注意：
 
