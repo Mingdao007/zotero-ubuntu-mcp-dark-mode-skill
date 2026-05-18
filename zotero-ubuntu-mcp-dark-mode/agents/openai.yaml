@@ -1,4 +1,4 @@
 interface:
-  display_name: "Zotero Ubuntu MCP + Dark Mode"
-  short_description: "Fix Zotero MCP scope and Ubuntu/X11/NVIDIA content dark-mode performance."
-  default_prompt: "Use $zotero-ubuntu-mcp-dark-mode to diagnose Zotero MCP visibility, project-vs-user MCP scope, profile overrides, plugin state, and content dark mode reader performance on Ubuntu/X11/NVIDIA."
+  display_name: "Zotero Ubuntu MCP + Reader Theme"
+  short_description: "Fix Zotero MCP scope and Zotero 9 reader light/dark-mode issues on Ubuntu/X11/NVIDIA."
+  default_prompt: "Use $zotero-ubuntu-mcp-dark-mode to diagnose Zotero MCP visibility, project-vs-user MCP scope, profile overrides, plugin state, PDF pages staying dark in white mode, and content dark mode reader performance on Ubuntu/X11/NVIDIA."

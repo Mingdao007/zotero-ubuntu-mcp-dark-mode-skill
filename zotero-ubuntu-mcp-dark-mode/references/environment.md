@@ -11,6 +11,16 @@
 - `/opt/zotero/app/application.ini` - Zotero version metadata
 - `/opt/zotero/zotero-bin` - direct executable
 
+Current observed application metadata:
+
+```ini
+Name=Zotero
+Version=9.0.3
+```
+
+Re-check this file before assuming Zotero reader internals; this skill was
+originally written for Zotero 7-era behavior and has been updated for Zotero 9.
+
 ## Claude MCP
 
 Current preferred location:
@@ -58,6 +68,8 @@ Current CSS override intent:
 
 - remove dark-mode image filters on previews and thumbnails
 - simplify the PDF canvas dark-mode filter chain without disabling content dark mode
+- never let Ubuntu system dark mode force PDF canvas inversion when Zotero
+  reader prefs are set to white/light
 
 ## Stable Restart Path
 
@@ -68,3 +80,16 @@ Use:
 ```bash
 bash scripts/restart_zotero_x11.sh
 ```
+
+## Known Reader Light-Mode Repair
+
+Use this script after verifying the symptom is PDF pages staying dark while the
+reader is set to white/light:
+
+```bash
+bash scripts/fix_reader_light_mode_css.sh
+```
+
+The script backs up `chrome/userContent.css`, removes broad system-theme PDF
+canvas selectors, and keeps the lightweight filter scoped to Zotero content dark
+mode.

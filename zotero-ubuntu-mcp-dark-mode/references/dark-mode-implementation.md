@@ -1,5 +1,10 @@
 # Zotero Dark Mode Implementation Notes
 
+## Version Posture
+
+This machine has been observed on Zotero 9.x. Do not assume Zotero 7 resource
+paths or theme behavior without checking `/opt/zotero/app/application.ini`.
+
 ## Reader Entry Points
 
 Inside Zotero's packaged resources:
@@ -31,9 +36,30 @@ page canvases and text annotations.
 `resource/reader/reader.css` applies dark-mode filters to preview images and
 thumbnail images.
 
+### 5. Light mode can be bypassed by profile CSS
+
+On Ubuntu with system color scheme set to dark, profile CSS such as:
+
+```css
+@media (prefers-color-scheme: dark) {
+  body:not(.disableDarkMode) canvas { ... }
+}
+
+:root[data-color-scheme=dark] body:not(.disableDarkMode) canvas { ... }
+```
+
+can keep PDF pages dark even when Zotero reader prefs say white/light:
+
+```js
+extensions.zotero.reader.contentDarkMode = false
+extensions.zotero.reader.darkTheme = "false"
+```
+
+That selector follows the OS/theme state, not the reader's chosen content mode.
+
 ## Preferred Fix Strategy
 
-Keep content dark mode enabled.
+Keep content dark mode available, but make reader light mode authoritative.
 
 Prefer, in this order:
 
@@ -41,8 +67,21 @@ Prefer, in this order:
 2. persistent prefs in `user.js`
 3. stable X11 restart path
 
+For PDF pages that stay dark in white mode:
+
+1. Confirm the symptom is the PDF page canvas, not the entire Zotero UI
+2. Confirm reader prefs are light/white in `prefs.js`
+3. Remove broad `prefers-color-scheme` and `data-color-scheme=dark` canvas
+   filters from `userContent.css`
+4. Scope any lightweight PDF inversion filter to
+   `body.use-dark-mode-for-content canvas` and
+   `body.use-dark-mode-for-content .textAnnotation`
+5. Restart Zotero
+
 Avoid:
 
 - direct edits to `/opt/zotero/app/omni.ja`
 - using "disable content dark mode" as the final recommendation
+- using system dark theme selectors as a proxy for Zotero reader content dark
+  mode
 - assuming a project-local MCP config explains a reader rendering issue
